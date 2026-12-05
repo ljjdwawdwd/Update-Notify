@@ -3,6 +3,7 @@ import os
 import requests
 
 webhook = os.environ["WEBHOOK"]
+user_id = "1320412816624320564"
 
 with open("games.json") as f:
     games = json.load(f)
@@ -32,7 +33,10 @@ for name, place_id in games.items():
     if name in state and state[name] != updated:
         requests.post(
             webhook,
-            json={"content": f"**{name}** just got an update\nhttps://www.roblox.com/games/{place_id}"},
+            json={
+                "content": f"<@{user_id}> **{name}** just got an update\nhttps://www.roblox.com/games/{place_id}",
+                "allowed_mentions": {"users": [user_id]},
+            },
             timeout=15,
         )
     state[name] = updated

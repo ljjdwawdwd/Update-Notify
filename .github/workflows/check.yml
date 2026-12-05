@@ -1,0 +1,22 @@
+name: check
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python check.py
+        env:
+          WEBHOOK: ${{ secrets.WEBHOOK }}
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add state.json
+          git diff --cached --quiet || git commit -m state
+          git push
